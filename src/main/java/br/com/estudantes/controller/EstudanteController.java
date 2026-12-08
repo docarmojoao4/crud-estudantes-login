@@ -1,6 +1,7 @@
 package br.com.estudantes.controller;
 
 import br.com.estudantes.dto.EstudanteRequest;
+import br.com.estudantes.exception.RegraNegocioException;
 import br.com.estudantes.model.Estudante;
 import br.com.estudantes.model.Usuario;
 import br.com.estudantes.service.EstudanteService;
@@ -36,7 +37,18 @@ public class EstudanteController {
     public Estudante editar(@PathVariable int id, @Valid @RequestBody EstudanteRequest request) {
         Usuario usuario = usuarioService.buscarPorId(request.usuarioId());
         Estudante estudante = estudanteService.buscarPorId(id);
-        estudante.setNome(request.nome());
+
+        String nomeNovo = request.nome().trim();
+        String cpfAtualDigitos = estudante.getCpf() == null ? "" : estudante.getCpf().replaceAll("\\D", "");
+        String cpfNovoDigitos = request.cpf().replaceAll("\\D", "");
+        boolean semAlteracao = nomeNovo.equals(estudante.getNome())
+                && cpfNovoDigitos.equals(cpfAtualDigitos)
+                && request.dataNascimento().equals(estudante.getDataNascimento());
+        if (semAlteracao) {
+            throw new RegraNegocioException("Nenhuma alteração foi feita.");
+        }
+
+        estudante.setNome(nomeNovo);
         estudante.setCpf(request.cpf());
         estudante.setDataNascimento(request.dataNascimento());
         return estudanteService.editar(estudante, usuario);
@@ -59,7 +71,10 @@ public class EstudanteController {
     }
 
     @GetMapping("/busca")
-    public List<Estudante> buscarPorNome(@RequestParam String nome) {
-        return estudanteService.buscarPorNome(nome);
+    public List<Estudante> buscarPorNome(
+            @RequestParam(name = "nome", required = false) String nome,
+            @RequestParam(name = "termo", required = false) String termo) {
+        String consulta = termo != null ? termo : (nome != null ? nome : "");
+        return estudanteService.buscarPorNome(consulta);
     }
 }

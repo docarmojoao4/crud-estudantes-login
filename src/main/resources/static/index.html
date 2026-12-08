@@ -203,18 +203,31 @@
                                 <line x1="21" y1="21" x2="16.65" y2="16.65"/>
                             </svg>
                         </span>
-                        <input id="busca-nome" type="search" placeholder="Buscar estudante por nome...">
+                        <input id="busca-nome" type="search" placeholder="Buscar estudante por nome ou CPF...">
                     </span>
                     <button class="btn secondary" type="submit">Buscar</button>
                     <button class="btn ghost" type="button" id="btn-limpar">Limpar</button>
                 </form>
-                <button class="btn primary" id="btn-novo" type="button">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <line x1="12" y1="5" x2="12" y2="19"/>
-                        <line x1="5" y1="12" x2="19" y2="12"/>
-                    </svg>
-                    Novo estudante
-                </button>
+
+                <div class="toolbar-right">
+                    <div class="filter-bar">
+                        <label class="filter-label" for="filtro-ordem">Filtrar por:</label>
+                        <select id="filtro-ordem" class="filter-select" aria-label="Filtrar estudantes por">
+                            <option value="id">ID</option>
+                            <option value="dataNascimento">Data de nascimento</option>
+                            <option value="ultimaAlteracao">Última alteração</option>
+                        </select>
+                        <button class="btn ghost btn-dir" id="btn-direcao" type="button" title="Ordem crescente (clique para inverter)" aria-label="Alternar direção da ordenação">↑</button>
+                    </div>
+
+                    <button class="btn primary" id="btn-novo" type="button">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="12" y1="5" x2="12" y2="19"/>
+                            <line x1="5" y1="12" x2="19" y2="12"/>
+                        </svg>
+                        Novo estudante
+                    </button>
+                </div>
             </div>
 
             <div class="table-wrap">
@@ -391,7 +404,7 @@
     </form>
 </dialog>
 
-<div id="toast" class="toast" hidden></div>
+<div id="toast" class="toast" popover="manual" hidden></div>
 
 <script src="js/api.js"></script>
 <script src="js/app.js"></script>

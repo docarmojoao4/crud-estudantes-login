@@ -1,5 +1,6 @@
 package br.com.estudantes.controller;
 
+import br.com.estudantes.exception.RegraNegocioException;
 import br.com.estudantes.model.Usuario;
 import br.com.estudantes.service.UsuarioService;
 import jakarta.validation.Valid;
@@ -31,10 +32,18 @@ public class UsuarioController {
     @PutMapping("/{id}")
     public Usuario editar(@PathVariable int id, @Valid @RequestBody Usuario dados) {
         Usuario usuario = usuarioService.buscarPorId(id);
-        usuario.setNome(dados.getNome());
-        usuario.setLogin(dados.getLogin());
+        String nomeNovo = dados.getNome().trim();
+        String loginNovo = dados.getLogin().trim();
+        boolean temNovaSenha = dados.getSenha() != null && !dados.getSenha().isBlank();
 
-        if (dados.getSenha() != null && !dados.getSenha().isBlank()) {
+        if (nomeNovo.equals(usuario.getNome()) && loginNovo.equals(usuario.getLogin()) && !temNovaSenha) {
+            throw new RegraNegocioException("Nenhuma alteração foi feita.");
+        }
+
+        usuario.setNome(nomeNovo);
+        usuario.setLogin(loginNovo);
+
+        if (temNovaSenha) {
             usuarioService.verificarSenha(dados.getSenha());
             usuario.setSenha(dados.getSenha());
         }

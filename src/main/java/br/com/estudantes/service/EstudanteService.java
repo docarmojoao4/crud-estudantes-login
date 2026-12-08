@@ -26,7 +26,9 @@ public class EstudanteService {
     @Transactional
     public Estudante cadastrar(Estudante estudante, Usuario usuario) {
         estudante.setId(null);
-        estudante.setCpf(validarEFormatarCpf(estudante.getCpf()));
+        String cpfFormatado = validarEFormatarCpf(estudante.getCpf());
+        verificarCpfDuplicado(cpfFormatado, null);
+        estudante.setCpf(cpfFormatado);
         estudante.setIdade(calcularIdade(estudante.getDataNascimento()));
         estudante.setUsuario(usuario);
         estudante.setUltimaAlteracao(LocalDateTime.now());
@@ -35,7 +37,9 @@ public class EstudanteService {
 
     @Transactional
     public Estudante editar(Estudante estudante, Usuario usuario) {
-        estudante.setCpf(validarEFormatarCpf(estudante.getCpf()));
+        String cpfFormatado = validarEFormatarCpf(estudante.getCpf());
+        verificarCpfDuplicado(cpfFormatado, estudante.getId());
+        estudante.setCpf(cpfFormatado);
         estudante.setIdade(calcularIdade(estudante.getDataNascimento()));
         estudante.setUsuario(usuario);
         estudante.setUltimaAlteracao(LocalDateTime.now());
@@ -55,10 +59,12 @@ public class EstudanteService {
     }
 
     @Transactional(readOnly = true)
-    public List<Estudante> buscarPorNome(String nome) {
-        List<Estudante> estudantes = estudanteDAO.findByNomeContainingIgnoreCaseOrderByNome(nome);
+    public List<Estudante> buscarPorNome(String termo) {
+        String termoLimpo = termo == null ? "" : termo.trim();
+        String digitos = termoLimpo.replaceAll("\\D", "");
+        List<Estudante> estudantes = estudanteDAO.buscarPorNomeOuCpf(termoLimpo, digitos);
         if (estudantes.isEmpty()) {
-            throw new RecursoNaoEncontradoException("Nome não encontrado!");
+            throw new RecursoNaoEncontradoException("Nenhum estudante encontrado!");
         }
         return estudantes;
     }
@@ -79,6 +85,15 @@ public class EstudanteService {
             throw new RegraNegocioException("O estudante deve ter no mínimo 6 anos para que possa ser matriculado!");
         }
         return idade;
+    }
+
+    private void verificarCpfDuplicado(String cpfFormatado, Integer idIgnorar) {
+        String somenteDigitos = cpfFormatado.replaceAll("\\D", "");
+        boolean duplicado = estudanteDAO.findByCpfNormalizado(somenteDigitos).stream()
+                .anyMatch(existente -> idIgnorar == null || !existente.getId().equals(idIgnorar));
+        if (duplicado) {
+            throw new RegraNegocioException("Já existe um estudante cadastrado com este CPF!");
+        }
     }
 
     private String validarEFormatarCpf(String cpf) {

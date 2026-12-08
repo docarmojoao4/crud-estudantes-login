@@ -41,11 +41,16 @@ public class UsuarioService {
 
     @Transactional(readOnly = true)
     public Usuario login(String login, String senha) {
-        List<Usuario> usuarios = usuarioDAO.findByLogin(login);
+        List<Usuario> usuarios = usuarioDAO.findByLogin(login).stream()
+                .filter(u -> u.getLogin().equals(login))
+                .toList();
+        if (usuarios.isEmpty()) {
+            throw new CredenciaisInvalidasException("Login não encontrado! Verifique o usuário informado.");
+        }
         return usuarios.stream()
-                .filter(u -> u.getLogin().equals(login) && u.getSenha().equals(senha))
+                .filter(u -> u.getSenha().equals(senha))
                 .findFirst()
-                .orElseThrow(() -> new CredenciaisInvalidasException("Usuário ou senha incorretos!"));
+                .orElseThrow(() -> new CredenciaisInvalidasException("Senha incorreta! Tente novamente."));
     }
 
     @Transactional(readOnly = true)
