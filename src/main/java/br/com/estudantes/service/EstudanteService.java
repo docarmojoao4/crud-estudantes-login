@@ -26,6 +26,7 @@ public class EstudanteService {
     @Transactional
     public Estudante cadastrar(Estudante estudante, Usuario usuario) {
         estudante.setId(null);
+        estudante.setCpf(validarEFormatarCpf(estudante.getCpf()));
         estudante.setIdade(calcularIdade(estudante.getDataNascimento()));
         estudante.setUsuario(usuario);
         estudante.setUltimaAlteracao(LocalDateTime.now());
@@ -34,6 +35,7 @@ public class EstudanteService {
 
     @Transactional
     public Estudante editar(Estudante estudante, Usuario usuario) {
+        estudante.setCpf(validarEFormatarCpf(estudante.getCpf()));
         estudante.setIdade(calcularIdade(estudante.getDataNascimento()));
         estudante.setUsuario(usuario);
         estudante.setUltimaAlteracao(LocalDateTime.now());
@@ -77,5 +79,36 @@ public class EstudanteService {
             throw new RegraNegocioException("O estudante deve ter no mínimo 6 anos para que possa ser matriculado!");
         }
         return idade;
+    }
+
+    private String validarEFormatarCpf(String cpf) {
+        if (cpf == null) {
+            throw new RegraNegocioException("CPF inválido! Informe um CPF matematicamente válido.");
+        }
+        String digitos = cpf.replaceAll("\\D", "");
+        if (digitos.length() != 11 || digitos.matches("(\\d)\\1{10}")) {
+            throw new RegraNegocioException("CPF inválido! Informe um CPF matematicamente válido.");
+        }
+
+        int primeiroDigito = calcularDigitoVerificador(digitos, 9, 10);
+        int segundoDigito = calcularDigitoVerificador(digitos, 10, 11);
+
+        if (primeiroDigito != (digitos.charAt(9) - '0') || segundoDigito != (digitos.charAt(10) - '0')) {
+            throw new RegraNegocioException("CPF inválido! Os dígitos verificadores não conferem.");
+        }
+
+        return digitos.substring(0, 3) + "." +
+                digitos.substring(3, 6) + "." +
+                digitos.substring(6, 9) + "-" +
+                digitos.substring(9, 11);
+    }
+
+    private int calcularDigitoVerificador(String digitos, int tamanho, int pesoInicial) {
+        int soma = 0;
+        for (int i = 0; i < tamanho; i++) {
+            soma += (digitos.charAt(i) - '0') * (pesoInicial - i);
+        }
+        int resto = (soma * 10) % 11;
+        return resto == 10 ? 0 : resto;
     }
 }

@@ -61,6 +61,9 @@ public class UsuarioService {
         if (senha.replaceAll("[A-Z]", "").equals(senha)) {
             throw new RegraNegocioException("Senha inválida! Defina uma senha com pelo menos uma letra maiúscula!");
         }
+        if (senha.replaceAll("[a-z]", "").equals(senha)) {
+            throw new RegraNegocioException("Senha inválida! Defina uma senha com pelo menos uma letra minúscula!");
+        }
         if (senha.replaceAll("\\d", "").equals(senha)) {
             throw new RegraNegocioException("Senha inválida! Defina uma senha com números e letras!");
         }

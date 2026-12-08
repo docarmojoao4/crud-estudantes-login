@@ -8,62 +8,213 @@
 </head>
 <body>
 
-
 <main id="view-auth" class="auth" hidden>
     <section class="card auth-card">
-        <h1>CRUD Estudantes</h1>
-
-        <div class="tabs">
-            <button type="button" class="tab active" data-tab="login">Entrar</button>
-            <button type="button" class="tab" data-tab="registro">Criar conta</button>
+        <div class="auth-header">
+            <div class="brand-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                    <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+                </svg>
+            </div>
+            <h1>CRUD Estudantes</h1>
+            <p class="auth-subtitle">Gerenciamento escolar simples e seguro</p>
         </div>
 
-        <form id="form-login" class="form">
-            <label>Login
-                <input name="login" required autocomplete="username">
+        <div class="tabs" role="tablist">
+            <button type="button" class="tab active" data-tab="login" role="tab" aria-selected="true">Entrar</button>
+            <button type="button" class="tab" data-tab="registro" role="tab" aria-selected="false">Criar conta</button>
+        </div>
+
+        <form id="form-login" class="form" novalidate>
+            <div id="alert-login" class="form-alert" role="alert" hidden></div>
+
+            <label class="field">
+                <span class="field-label">Login</span>
+                <span class="input-wrap">
+                    <span class="input-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg>
+                    </span>
+                    <input name="login" data-label="Login" required autocomplete="username" placeholder="Digite seu login">
+                </span>
             </label>
-            <label>Senha
-                <input name="senha" type="password" required autocomplete="current-password">
+
+            <label class="field">
+                <span class="field-label">Senha</span>
+                <span class="input-wrap has-toggle">
+                    <span class="input-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                        </svg>
+                    </span>
+                    <input name="senha" data-label="Senha" type="password" required autocomplete="current-password" placeholder="Digite sua senha">
+                    <button type="button" class="toggle-password" aria-label="Mostrar senha" title="Mostrar/ocultar senha">
+                        <svg class="icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                            <circle cx="12" cy="12" r="3"/>
+                        </svg>
+                        <svg class="icon-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" hidden>
+                            <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+                            <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+                            <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/>
+                            <line x1="1" y1="1" x2="23" y2="23"/>
+                        </svg>
+                    </button>
+                </span>
             </label>
-            <button class="btn primary" type="submit">Entrar</button>
+
+            <button class="btn primary btn-lg" type="submit">Entrar</button>
         </form>
 
-        <form id="form-registro" class="form" hidden>
-            <label>Nome
-                <input name="nome" required>
+        <form id="form-registro" class="form" novalidate hidden>
+            <div id="alert-registro" class="form-alert" role="alert" hidden></div>
+
+            <label class="field">
+                <span class="field-label">Nome</span>
+                <span class="input-wrap">
+                    <span class="input-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg>
+                    </span>
+                    <input name="nome" data-label="Nome" required autocomplete="name" placeholder="Seu nome completo">
+                </span>
             </label>
-            <label>Login
-                <input name="login" required autocomplete="username">
+
+            <label class="field">
+                <span class="field-label">Login</span>
+                <span class="input-wrap">
+                    <span class="input-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="4"/>
+                            <path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.92 7.94"/>
+                        </svg>
+                    </span>
+                    <input name="login" data-label="Login" required autocomplete="username" placeholder="Escolha um login">
+                </span>
             </label>
-            <label>Senha
-                <input name="senha" type="password" required autocomplete="new-password">
-                <small>Mínimo de 8 caracteres, com letra maiúscula, número e caractere especial.</small>
+
+            <label class="field">
+                <span class="field-label">Senha</span>
+                <span class="input-wrap has-toggle">
+                    <span class="input-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                        </svg>
+                    </span>
+                    <input name="senha" data-label="Senha" type="password" required autocomplete="new-password" placeholder="Crie uma senha forte">
+                    <button type="button" class="toggle-password" aria-label="Mostrar senha" title="Mostrar/ocultar senha">
+                        <svg class="icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                            <circle cx="12" cy="12" r="3"/>
+                        </svg>
+                        <svg class="icon-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" hidden>
+                            <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+                            <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+                            <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/>
+                            <line x1="1" y1="1" x2="23" y2="23"/>
+                        </svg>
+                    </button>
+                </span>
             </label>
-            <button class="btn primary" type="submit">Criar conta</button>
+
+            <ul id="senha-checklist" class="password-checklist" aria-label="Requisitos da senha">
+                <li data-rule="length"><span class="check-dot" aria-hidden="true"></span>Mínimo de 8 caracteres</li>
+                <li data-rule="upper"><span class="check-dot" aria-hidden="true"></span>Pelo menos uma letra maiúscula</li>
+                <li data-rule="lower"><span class="check-dot" aria-hidden="true"></span>Pelo menos uma letra minúscula</li>
+                <li data-rule="alnum"><span class="check-dot" aria-hidden="true"></span>Alfanumérico (letras e números)</li>
+                <li data-rule="special"><span class="check-dot" aria-hidden="true"></span>Pelo menos um caractere especial</li>
+            </ul>
+
+            <button class="btn primary btn-lg" type="submit">Criar conta</button>
         </form>
     </section>
 </main>
 
-
 <div id="view-app" hidden>
     <header class="topbar">
-        <strong>CRUD Estudantes</strong>
+        <div class="topbar-brand">
+            <span class="topbar-logo" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                    <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+                </svg>
+            </span>
+            <strong>CRUD Estudantes</strong>
+        </div>
+
         <div class="topbar-right">
-            <span>Olá, <span id="usuario-nome"></span></span>
-            <button class="btn" id="btn-conta" type="button">Minha conta</button>
-            <button class="btn" id="btn-sair" type="button">Sair</button>
+            <div class="user-pill">
+                <span class="user-avatar-sm" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                        <circle cx="12" cy="7" r="4"/>
+                    </svg>
+                </span>
+                <span class="user-greeting">Olá, <strong id="usuario-nome"></strong></span>
+            </div>
+
+            <button class="btn btn-topbar" id="btn-conta" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                    <circle cx="12" cy="7" r="4"/>
+                </svg>
+                Minha conta
+            </button>
+
+            <button class="btn btn-topbar btn-topbar-logout" id="btn-sair" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                    <polyline points="16 17 21 12 16 7"/>
+                    <line x1="21" y1="12" x2="9" y2="12"/>
+                </svg>
+                Sair
+            </button>
         </div>
     </header>
 
     <main class="container">
-        <section class="card">
+        <section class="page-hero">
+            <div>
+                <h1 class="page-title">Gestão de Estudantes</h1>
+                <p class="page-subtitle">Cadastre, consulte e atualize os registros acadêmicos em um só lugar.</p>
+            </div>
+            <div class="stats-row">
+                <div class="stat-chip">
+                    <span class="stat-label">Estudantes exibidos</span>
+                    <strong id="total-estudantes" class="stat-value">0</strong>
+                </div>
+            </div>
+        </section>
+
+        <section class="card main-card">
             <div class="toolbar">
                 <form id="form-busca" class="search">
-                    <input id="busca-nome" type="search" placeholder="Buscar estudante por nome...">
-                    <button class="btn" type="submit">Buscar</button>
-                    <button class="btn" type="button" id="btn-limpar">Limpar</button>
+                    <span class="input-wrap search-wrap">
+                        <span class="input-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="11" cy="11" r="8"/>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                            </svg>
+                        </span>
+                        <input id="busca-nome" type="search" placeholder="Buscar estudante por nome...">
+                    </span>
+                    <button class="btn secondary" type="submit">Buscar</button>
+                    <button class="btn ghost" type="button" id="btn-limpar">Limpar</button>
                 </form>
-                <button class="btn primary" id="btn-novo" type="button">+ Novo estudante</button>
+                <button class="btn primary" id="btn-novo" type="button">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="12" y1="5" x2="12" y2="19"/>
+                        <line x1="5" y1="12" x2="19" y2="12"/>
+                    </svg>
+                    Novo estudante
+                </button>
             </div>
 
             <div class="table-wrap">
@@ -89,41 +240,153 @@
 </div>
 
 <dialog id="dlg-estudante">
-    <form id="form-estudante" class="form">
-        <h2 id="dlg-estudante-titulo">Novo estudante</h2>
-        <label>Nome
-            <input name="nome" required>
+    <form id="form-estudante" class="form" novalidate>
+        <div class="dialog-header">
+            <div class="dialog-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                    <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+                </svg>
+            </div>
+            <div>
+                <h2 id="dlg-estudante-titulo">Novo estudante</h2>
+                <p class="dialog-subtitle">Preencha os dados cadastrais do estudante.</p>
+            </div>
+        </div>
+
+        <div id="alert-estudante" class="form-alert" role="alert" hidden></div>
+
+        <label class="field">
+            <span class="field-label">Nome</span>
+            <span class="input-wrap">
+                <span class="input-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                        <circle cx="12" cy="7" r="4"/>
+                    </svg>
+                </span>
+                <input name="nome" data-label="Nome" required placeholder="Nome completo do estudante">
+            </span>
         </label>
-        <label>CPF
-            <input name="cpf" required maxlength="14" inputmode="numeric">
+
+        <label class="field">
+            <span class="field-label">CPF</span>
+            <span class="input-wrap">
+                <span class="input-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="5" width="20" height="14" rx="2"/>
+                        <line x1="2" y1="10" x2="22" y2="10"/>
+                    </svg>
+                </span>
+                <input name="cpf" data-label="CPF" required maxlength="14" inputmode="numeric" placeholder="000.000.000-00">
+            </span>
+            <small id="cpf-feedback" class="field-hint"></small>
         </label>
-        <label>Data de nascimento
-            <input name="dataNascimento" type="date" required>
+
+        <label class="field">
+            <span class="field-label">Data de nascimento</span>
+            <span class="input-wrap">
+                <span class="input-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                        <line x1="16" y1="2" x2="16" y2="6"/>
+                        <line x1="8" y1="2" x2="8" y2="6"/>
+                        <line x1="3" y1="10" x2="21" y2="10"/>
+                    </svg>
+                </span>
+                <input name="dataNascimento" data-label="Data de nascimento" type="date" required>
+            </span>
         </label>
+
         <div class="dialog-actions">
-            <button class="btn" type="button" data-close>Cancelar</button>
+            <button class="btn ghost" type="button" data-close>Cancelar</button>
             <button class="btn primary" type="submit">Salvar</button>
         </div>
     </form>
 </dialog>
 
-<dialog id="dlg-conta">
-    <form id="form-conta" class="form">
-        <h2>Minha conta</h2>
-        <label>Nome
-            <input name="nome" required>
+<dialog id="dlg-conta" class="dialog-account">
+    <form id="form-conta" class="form" novalidate>
+        <div class="account-banner">
+            <div class="account-avatar" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                    <circle cx="12" cy="7" r="4"/>
+                </svg>
+            </div>
+            <div class="account-identity">
+                <h2 id="conta-perfil-nome">Minha conta</h2>
+                <p id="conta-perfil-login" class="account-login">@usuario</p>
+            </div>
+        </div>
+
+        <div id="alert-conta" class="form-alert" role="alert" hidden></div>
+
+        <label class="field">
+            <span class="field-label">Nome</span>
+            <span class="input-wrap">
+                <span class="input-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                        <circle cx="12" cy="7" r="4"/>
+                    </svg>
+                </span>
+                <input name="nome" data-label="Nome" required placeholder="Seu nome">
+            </span>
         </label>
-        <label>Login
-            <input name="login" required>
+
+        <label class="field">
+            <span class="field-label">Login</span>
+            <span class="input-wrap">
+                <span class="input-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="4"/>
+                        <path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.92 7.94"/>
+                    </svg>
+                </span>
+                <input name="login" data-label="Login" required placeholder="Seu login">
+            </span>
         </label>
-        <label>Nova senha
-            <input name="senha" type="password" autocomplete="new-password" placeholder="Deixe em branco para manter a atual">
+
+        <label class="field">
+            <span class="field-label">Nova senha</span>
+            <span class="input-wrap has-toggle">
+                <span class="input-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                    </svg>
+                </span>
+                <input name="senha" data-label="Nova senha" type="password" autocomplete="new-password" placeholder="Deixe em branco para manter a atual">
+                <button type="button" class="toggle-password" aria-label="Mostrar senha" title="Mostrar/ocultar senha">
+                    <svg class="icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                        <circle cx="12" cy="12" r="3"/>
+                    </svg>
+                    <svg class="icon-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" hidden>
+                        <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+                        <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+                        <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/>
+                        <line x1="1" y1="1" x2="23" y2="23"/>
+                    </svg>
+                </button>
+            </span>
         </label>
-        <div class="dialog-actions">
-            <button class="btn danger" type="button" id="btn-apagar-conta">Apagar conta</button>
-            <span class="spacer"></span>
-            <button class="btn" type="button" data-close>Cancelar</button>
-            <button class="btn primary" type="submit">Salvar</button>
+
+        <ul id="conta-senha-checklist" class="password-checklist" aria-label="Requisitos da nova senha" hidden>
+            <li data-rule="length"><span class="check-dot" aria-hidden="true"></span>Mínimo de 8 caracteres</li>
+            <li data-rule="upper"><span class="check-dot" aria-hidden="true"></span>Pelo menos uma letra maiúscula</li>
+            <li data-rule="lower"><span class="check-dot" aria-hidden="true"></span>Pelo menos uma letra minúscula</li>
+            <li data-rule="alnum"><span class="check-dot" aria-hidden="true"></span>Alfanumérico (letras e números)</li>
+            <li data-rule="special"><span class="check-dot" aria-hidden="true"></span>Pelo menos um caractere especial</li>
+        </ul>
+
+        <div class="account-footer">
+            <button class="btn danger-soft" type="button" id="btn-apagar-conta">Apagar conta</button>
+            <div class="dialog-actions">
+                <button class="btn ghost" type="button" data-close>Cancelar</button>
+                <button class="btn primary" type="submit">Salvar alterações</button>
+            </div>
         </div>
     </form>
 </dialog>
